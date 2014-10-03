@@ -1,8 +1,8 @@
-Welcome to the Getting Started with DIRAC and GridPP! Here you'll find (most) of the information you'll need to get started with using the Imperial implementation of DIRAC used by the GridPP Collaboration and associated users.
+Welcome to the Getting Started with [DIRAC](http://diracgrid.org/) and [GridPP](http://www.gridpp.ac.uk)! Here you'll find (most) of the information you'll need to get started with using the Imperial implementation of [DIRAC](http://diracgrid.org/) used by the [GridPP Collaboration](http://www.gridpp.ac.uk) and associated users.
 
 ##Setting up
 
-* Get a grid certificate and join or a create a Virtual Organisation(VO) to work with (guide [here](https://www.gridpp.ac.uk/wiki/Grid_user_crash_course));
+* Get a grid certificate and join or a create a Virtual Organisation (VO) to work with (guide [here](https://www.gridpp.ac.uk/wiki/Grid_user_crash_course));
 * Register your grid certificate's DN and VO with the Imperial DIRAC team (email `cg-site-admin - at - imperial.ac.uk`);
 * Set up a **DIRAC User Interface** (UI) - instructions [here](https://www.gridpp.ac.uk/wiki/Quick_Guide_to_Dirac).
 
