@@ -1,2 +1,2 @@
 * [[Home]]
-* [User metadata](DIRAC and GridPP: user metadata)
+* [[User metadata|DIRAC and GridPP: user metadata]]
