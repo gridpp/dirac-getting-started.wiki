@@ -91,7 +91,7 @@ OK
 You may need to install the `numpy`, `scipy` and `matplotlib` Python modules if these are not already on your system. Logger output, describing what's going on in the code, may be viewed in the `log_*.txt` files that are generated when the unit tests are run.
 
 ##Add the user metadata indices to the DFC
-As detailed in the [DIRAC tutorial](https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced), to be able to query the metadata associated with your data you need to create a **metadata index**. These can be assigned to files or directories in the **DFC**, and are created via the **File Catalog Client**.
+As detailed in the [DIRAC tutorial](https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced), to be able to query the metadata associated with your data you need to create a **metadata index** for each item of metadata. These can be assigned to files or directories in the **DFC**, and are created via the **File Catalog Client**.
 
 We will add the metadata indices for the frame data files using the File Catalog Client. First, though, check which indices have been added already with the following command:
 
@@ -106,11 +106,14 @@ FC:/>meta show
  DirectoryMetaFields : {}
 FC:/>exit
 ```
+
 The empty Python dictionaries (curly brackets) indicate that no metadata indices have been added yet. File indices are added with the following command:
 ```
 meta index -f <name> <type>
 ```
+
 where `<name>` is the metadata index name and `<type>` is the index type - `float`, `int`, `string` or `date`. If they aren't there already, add the following metadata indices with the following commands:
+
 ```
 FC:/>meta index -f chipid string
 FC:/>meta index -f hv float
@@ -134,6 +137,7 @@ You can check these have been successfully added to the DFC with the `meta show`
 FC:/>meta show
  FileMetaFields : {'n_gamma': 'INT', 'n_pixel': 'INT', 'lat': 'FLOAT', 'lon': 'FLOAT', 'start_time': 'INT', 'acqtime': 'FLOAT', 'occ': 'INT', 'chipid': 'VARCHAR(128)', 'hv': 'FLOAT', 'ikrum': 'INT', 'n_non_gamma': 'INT', 'n_kluster': 'INT', 'end_time': 'INT', 'ismc': 'INT', 'occ_pc': 'FLOAT', 'alt': 'FLOAT'}
  DirectoryMetaFields : {}
+FC:/>exit
 ```
 
 ##Upload the sample data
