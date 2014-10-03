@@ -104,6 +104,7 @@ File Catalog Client $Revision: 1.17 $Date:
 FC:/>meta show
  FileMetaFields : {}
  DirectoryMetaFields : {}
+FC:/>exit
 ```
 The empty Python dictionaries (curly brackets) indicate that no metadata indices have been added yet. File indices are added with the following command:
 ```
@@ -166,8 +167,64 @@ No metadata found
 As that last command should show, there is no user metadata associated with these LFNs. Let's do something about that now.
 
 ##Add the metadata
+The `add_metadata.py` script will recreate the user metadata from the wrapper classes and add it to the LFNs you've just uploaded via the FileCatalogClient class. (_As far as I'm aware, there is no way to add the metadata when uploading the file via a job_ - _the files need to exist in the DFC and the job will take a little time to run_.) Depending on what you did in the previous step, you will need to change:
+
+* The `jobnum` value - to match the value from before;
+* The `lfn_base` value - to match your VO, user name, and upload directory.
+
+The script will output the results of the queries (setting the metadata). Once run, you can check it has worked by launching the File Catalog Client and retrieving the metadata indices for each file:
+```
+dirac-dms-filecatalog-cli 
+Starting FileCatalog client
+
+File Catalog Client $Revision: 1.17 $Date: 
+            
+FC:/>cd /cernatschool.org/user/t/t.whyntie/diractest003/
+FC:/>meta get B06-W0212_1371575424-293207.txt
+             n_pixel : 735
+             n_gamma : 12
+                 lon : -0.142515
+             acqtime : 1.0
+                 occ : 735
+              chipid : B06-W0212
+                  hv : 18.0
+               ikrum : 1
+         n_non_gamma : 22
+           n_kluster : 34
+            end_time : 1371575425
+                 lat : 51.5099
+                 alt : 34.02
+              occ_pc : 0.0112152
+          start_time : 1371575424
+```
 
 ##Perform a metadata query
+Now that you've got some data uploaded to the grid with some metadata, you can now easily find it. Manual queries can be performed via the File Catalog Client. For example, to find the LFNs of frames with a start time (UNIX timestamp) greater than a certain value, use:
+```
+FC:/>cd /
+FC:/>find . start_time>start_time>1371575425
+Query: {'start_time': {'>': 1371575425}}
+/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575426-414549.txt
+/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575428-551945.txt
+/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575427-489662.txt
+QueryTime 0.00 sec
+FC:/>
+```
+However, it's far more useful to be able to perform these queries within a Python script - for example, if you're retrieving a list of LFNs for the job's `InputData` based on certain metadata. Again, we've created a script with some example queries you can use. This can be run with:
+
+```bash
+python perform_query.py 
+
+#############################################
+* GridPP and DIRAC: user metadata - queries *
+#############################################
+
+* Metadata query: {'n_pixel': {'>': 700}}
+Found: '/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575424-293207.txt'.
+Found: '/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575428-551945.txt'.
+Found: '/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575427-489662.txt'.
+```
+These are the three frames that have more than 700 hit pixels in them. The next step is to use this list of LFNs as the input to another grid job via the `setInputSandbox` method - **COMING SOON!**
 
 ##Useful links
 
