@@ -88,7 +88,7 @@ Ran 4 tests in 1.278s
 
 OK
 ```
-You may need to install the `numpy`, `scipy` and `matplotlib` Python modules if these are not already on your system. Logger output, describing what's going on in the code, may be viewed in the `log_*.txt` files that are generated when the unit tests are run.
+You may need to install the `numpy`, `scipy` and `matplotlib` Python modules if these are not already on your system. Also note that the DIRAC `bashrc` script clears the `$PYTHONPATH` environment variable, so you may need something like the provided `setup.sh` to make these findable by Python. The `logging` output, describing what's going on in the code, may be viewed in the `log_*.txt` files that are generated when the unit tests are run.
 
 ##Add the user metadata indices to the DFC
 As detailed in the [DIRAC tutorial](https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced), to be able to query the metadata associated with your data you need to create a **metadata index** for each item of metadata. These can be assigned to files or directories in the **DFC**, and are created via the **File Catalog Client**.
