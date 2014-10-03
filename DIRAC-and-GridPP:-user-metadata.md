@@ -50,6 +50,45 @@ Proxies uploaded:
 ```
 
 ##Setup the CERN@school example code
+Rather than use a trivial example to demonstrate the DIRAC user metadata functionality, we have used code from the [CERN@school Collaboration](http://cernatschool.web.cern.ch) to show how one might implement a metadata schema using a real-world example. Specifically, we will be using frames of data from the [Timepix hybrid silicon pixel detector](http://medipix.web.cern.ch) used with [CERN@school](http://cernatschool.web.cern.ch).
+
+A **frame** of Timepix data contains charge measurements from a 256 x 256 grid of pixels, stored in a simple ASCII text file in the format:
+
+```bash
+X\tY\tC\n # pixel 1
+X\tY\tC\n # pixel 2
+#etc.
+```
+Each data file has an associated detector settings file (`.dsc`) that contains much of the metadata we will want to store (frame start time, end time, acquisition time, etc.). However, we will also use a number of Python wrapper classes to process the data files and extract additional metadata (such as the number of hit pixels in a frame).
+
+You can clone the code used to do this with the following command:
+
+```bash
+cd $WORKINGDIR # note that this doesn't have to be your dirac directory.
+git clone https://github.com/gridpp/dirac-getting-started.git
+```
+
+To check everything is working, you can run the unit tests as follows:
+
+```bash
+python cernatschool/test_dataset.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK
+```
+and likewise for `cernatschool/test_frame.py`, `cernatschool/test_kluster.py` and `cernatschool/test_pixel.py`. Alternatively, **nose** may be used to perform all of the tests in one go:
+
+```bash
+nosetests 
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.278s
+
+OK
+```
+You may need to install the `numpy`, `scipy` and `matplotlib` Python modules if these are not already on your system. Logger output, describing what's going on in the code, may be viewed in the `log_*.txt` files that are generated when the unit tests are run.
 
 ##Add the user metadata indices to the DFC
 
