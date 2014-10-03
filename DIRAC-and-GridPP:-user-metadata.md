@@ -4,7 +4,7 @@ The **user metadata** functionality of the DIRAC system allows you to add inform
 The basic DIRAC metadata functionality is covered in [this DIRAC tutorial](https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced). Much of the metadata functionality can be accessed via the command line using the File Catalog Client:
 
 ```
-dirac-dms-filecatalog-cli
+$ dirac-dms-filecatalog-cli
 Starting FileCatalog client
 
 File Catalog Client $Revision: 1.17 $Date: 
@@ -18,7 +18,7 @@ However, when dealing with large numbers of files and sophisticated metadata sch
 You'll need a grid certificate, VO membership and a DIRAC UI to run these examples. You can find further instructions on the [[home|Home]] page. Make sure you know which sites (e.g. `LCG.Glasgow.uk`) you can run jobs on, and which Storage Elements (SEs) you have access to. You can find out the latter with the `dirac-wms-show-se-status` command:
 
 ```bash
-dirac-wms-show-se-status
+$ dirac-wms-show-se-status
 SE                       ReadAccess  WriteAccess  RemoveAccess  CheckAccess 
 ===============================================================================
 ProductionSandboxSE      Active      Active       Active        Active      
@@ -30,7 +30,7 @@ LIVERPOOL-disk           Active      Active       Active        Active
 You'll also need to create a proxy with `dirac-proxy-init -g <VO name>_user -M`, for example:
 
 ```bash
-dirac-proxy-init -g cernatschool_user -M
+$ dirac-proxy-init -g cernatschool_user -M
 Generating proxy... 
 Enter Certificate password:
 Uploading proxy for cernatschool_user... 
@@ -64,14 +64,14 @@ Each data file has an associated detector settings file (`.dsc`) that contains m
 You can clone the code used to do this with the following command:
 
 ```bash
-cd $WORKINGDIR # note that this doesn't have to be your dirac directory.
-git clone https://github.com/gridpp/dirac-getting-started.git
+$ cd $WORKINGDIR # note that this doesn't have to be your dirac directory.
+$ git clone https://github.com/gridpp/dirac-getting-started.git
 ```
 
 To check everything is working, you can run the unit tests as follows:
 
 ```bash
-python cernatschool/test_dataset.py
+$ python cernatschool/test_dataset.py
 .
 ----------------------------------------------------------------------
 Ran 1 test in 0.033s
@@ -81,7 +81,7 @@ OK
 and likewise for `cernatschool/test_frame.py`, `cernatschool/test_kluster.py` and `cernatschool/test_pixel.py`. Alternatively, **nose** may be used to perform all of the tests in one go:
 
 ```bash
-nosetests 
+$ nosetests 
 ....
 ----------------------------------------------------------------------
 Ran 4 tests in 1.278s
@@ -96,7 +96,7 @@ As detailed in the [DIRAC tutorial](https://github.com/DIRACGrid/DIRAC/wiki/Data
 We will add the metadata indices for the frame data files using the File Catalog Client. First, though, check which indices have been added already with the following command:
 
 ```
-dirac-dms-filecatalog-cli
+$ dirac-dms-filecatalog-cli
 Starting FileCatalog client
 
 File Catalog Client $Revision: 1.17 $Date: 
@@ -109,7 +109,7 @@ FC:/>exit
 
 The empty Python dictionaries (curly brackets) indicate that no metadata indices have been added yet. File indices are added with the following command:
 ```
-meta index -f <name> <type>
+FC:/>meta index -f <name> <type>
 ```
 
 where `<name>` is the metadata index name and `<type>` is the index type - `float`, `int`, `string` or `date`. If they aren't there already, add the following metadata indices with the following commands:
@@ -152,13 +152,13 @@ A script has been supplied with the repo you cloned earlier for doing this. You 
 
 Once you have configured the `upload.py` script appropriately for your setup, you can submit the job with:
 ```bash
-python upload.py
+$ python upload.py
 ```
 and monitor the progress via the [web portal](https://dirac.grid.hep.ph.ic.ac.uk:8443). You may wish to make a note of the **Job ID** if you want to retrieve the job output with the `dirac-wms-job-get-output` command.
 
 Once the job has finished running, you can check if the files have been uploaded correctly with the File Catalog Client:
 ```
-FC:/> cd cernatschool.org/user/t/t.whyntie/diractest003/
+FC:/>cd cernatschool.org/user/t/t.whyntie/diractest003/
 FC:/cernatschool.org/user/t/t.whyntie/diractest003>ls
 B06-W0212_1371575424-293207.txt
 B06-W0212_1371575425-337648.txt
@@ -178,7 +178,7 @@ The `add_metadata.py` script will recreate the user metadata from the wrapper cl
 
 The script will output the results of the queries (setting the metadata). Once run, you can check it has worked by launching the File Catalog Client and retrieving the metadata indices for each file:
 ```
-dirac-dms-filecatalog-cli 
+$ dirac-dms-filecatalog-cli 
 Starting FileCatalog client
 
 File Catalog Client $Revision: 1.17 $Date: 
@@ -217,7 +217,7 @@ FC:/>
 However, it's far more useful to be able to perform these queries within a Python script - for example, if you're retrieving a list of LFNs for the job's `InputData` based on certain metadata. Again, we've created a script with some example queries you can use. This can be run with:
 
 ```bash
-python perform_query.py 
+$ python perform_query.py 
 
 #############################################
 * GridPP and DIRAC: user metadata - queries *
