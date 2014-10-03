@@ -3,7 +3,7 @@ Welcome to the Getting Started with [DIRAC](http://diracgrid.org/) and [GridPP](
 ##Setting up
 
 * Get a grid certificate and join or a create a Virtual Organisation (VO) to work with (guide [here](https://www.gridpp.ac.uk/wiki/Grid_user_crash_course));
-* Register your grid certificate's DN and VO with the Imperial DIRAC team (email `cg-site-admin - at - imperial.ac.uk`);
+* Register your grid certificate's DN and VO with the Imperial DIRAC team (email `lcg-site-admin - at - imperial.ac.uk`);
 * Set up a **DIRAC User Interface** (UI) - instructions [here](https://www.gridpp.ac.uk/wiki/Quick_Guide_to_Dirac).
 
 ##The DIRAC tutorials
