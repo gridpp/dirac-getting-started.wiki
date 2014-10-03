@@ -224,7 +224,9 @@ Found: '/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575424-293
 Found: '/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575428-551945.txt'.
 Found: '/cernatschool.org/user/t/t.whyntie/diractest003/B06-W0212_1371575427-489662.txt'.
 ```
-These are the three frames that have more than 700 hit pixels in them. The next step is to use this list of LFNs as the input to another grid job via the `setInputSandbox` method - **COMING SOON!**
+These are the three frames that have more than 700 hit pixels in them. The next step is to use this list of LFNs as the input to another grid job via the `setInputSandbox` method.
+
+**COMING SOON!**
 
 ##Useful links
 
