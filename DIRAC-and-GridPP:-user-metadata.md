@@ -91,8 +91,79 @@ OK
 You may need to install the `numpy`, `scipy` and `matplotlib` Python modules if these are not already on your system. Logger output, describing what's going on in the code, may be viewed in the `log_*.txt` files that are generated when the unit tests are run.
 
 ##Add the user metadata indices to the DFC
+As detailed in the [DIRAC tutorial](https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced), to be able to query the metadata associated with your data you need to create a **metadata index**. These can be assigned to files or directories in the **DFC**, and are created via the **File Catalog Client**.
+
+We will add the metadata indices for the frame data files using the File Catalog Client. First, though, check which indices have been added already with the following command:
+
+```
+dirac-dms-filecatalog-cli
+Starting FileCatalog client
+
+File Catalog Client $Revision: 1.17 $Date: 
+            
+FC:/>meta show
+ FileMetaFields : {}
+ DirectoryMetaFields : {}
+```
+The empty Python dictionaries (curly brackets) indicate that no metadata indices have been added yet. File indices are added with the following command:
+```
+meta index -f <name> <type>
+```
+where `<name>` is the metadata index name and `<type>` is the index type - `float`, `int`, `string` or `date`. If they aren't there already, add the following metadata indices with the following commands:
+```
+FC:/>meta index -f chipid string
+FC:/>meta index -f hv float
+FC:/>meta index -f ikrum int
+FC:/>meta index -f lat float
+FC:/>meta index -f lon float
+FC:/>meta index -f alt float
+FC:/>meta index -f occ int
+FC:/>meta index -f occ_pc float
+FC:/>meta index -f n_pixel int
+FC:/>meta index -f n_kluster int
+FC:/>meta index -f n_gamma int
+FC:/>meta index -f n_non_gamma int
+FC:/>meta index -f ismc int
+FC:/>meta index -f start_time int
+FC:/>meta index -f end_time int
+FC:/>meta index -f acqtime float
+```
+You can check these have been successfully added to the DFC with the `meta show` command in the File Catalog Client:
+```
+FC:/>meta show
+ FileMetaFields : {'n_gamma': 'INT', 'n_pixel': 'INT', 'lat': 'FLOAT', 'lon': 'FLOAT', 'start_time': 'INT', 'acqtime': 'FLOAT', 'occ': 'INT', 'chipid': 'VARCHAR(128)', 'hv': 'FLOAT', 'ikrum': 'INT', 'n_non_gamma': 'INT', 'n_kluster': 'INT', 'end_time': 'INT', 'ismc': 'INT', 'occ_pc': 'FLOAT', 'alt': 'FLOAT'}
+ DirectoryMetaFields : {}
+```
 
 ##Upload the sample data
+We now need some data to play with. Rather than do this manually with the DIRAC Data Management System (DMS) commands (as described [here](https://github.com/DIRACGrid/DIRAC/wiki/DataManagement)), we will use a Python script that uses the CERN@school wrapper classes and DIRAC Python API to submit a job that puts files supplied in the `InputSandbox` to your Storage Element (SE) of choice.
+
+A script has been supplied with the repo you cloned earlier for doing this. You will need to make the following changes to get it working with your setup:
+
+* Set the `jobnum` to a previously unused value to prevent multiple copies if you run the script more than once (i.e. if you make a mistake... it happens!).
+* Change the `outputSE` parameter of the `j.setOutputData` call to a Storage Element you have access to.
+* Change the `outputPath` parameter to set which subdirectory in your DFC user directory the files will be uploaded to. The base directory for this will always be `/<vo name>/user/<first letter of username>/<username>/`.
+* Change the `j.setDestination` argument to send your job to a different site, or remove to pick one according to the usual WMS rules.
+
+Once you have configured the `upload.py` script appropriately for your setup, you can submit the job with:
+```bash
+python upload.py
+```
+and monitor the progress via the [web portal](https://dirac.grid.hep.ph.ic.ac.uk:8443). You may wish to make a note of the **Job ID** if you want to retrieve the job output with the `dirac-wms-job-get-output` command.
+
+Once the job has finished running, you can check if the files have been uploaded correctly with the File Catalog Client:
+```
+FC:/> cd cernatschool.org/user/t/t.whyntie/diractest003/
+FC:/cernatschool.org/user/t/t.whyntie/diractest003>ls
+B06-W0212_1371575424-293207.txt
+B06-W0212_1371575425-337648.txt
+B06-W0212_1371575426-414549.txt
+B06-W0212_1371575427-489662.txt
+B06-W0212_1371575428-551945.txt
+FC:/cernatschool.org/user/t/t.whyntie/diractest003>meta get B06-W0212_1371575424-293207.txt
+No metadata found
+```
+As that last command should show, there is no user metadata associated with these LFNs. Let's do something about that now.
 
 ##Add the metadata
 
