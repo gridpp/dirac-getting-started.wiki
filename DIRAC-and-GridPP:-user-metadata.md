@@ -167,13 +167,14 @@ B06-W0212_1371575427-489662.txt
 B06-W0212_1371575428-551945.txt
 FC:/cernatschool.org/user/t/t.whyntie/diractest003>meta get B06-W0212_1371575424-293207.txt
 No metadata found
+FC:/>exit
 ```
 As that last command should show, there is no user metadata associated with these LFNs. Let's do something about that now.
 
 ##Add the metadata
 The `add_metadata.py` script will recreate the user metadata from the wrapper classes and add it to the LFNs you've just uploaded via the FileCatalogClient class. (_As far as I'm aware, there is no way to add the metadata when uploading the file via a job_ - _the files need to exist in the DFC and the job will take a little time to run_.) Depending on what you did in the previous step, you will need to change:
 
-* The `jobnum` value - to match the value from before;
+* The `jobnum` value - to match the value from used in the job submission before;
 * The `lfn_base` value - to match your VO, user name, and upload directory.
 
 The script will output the results of the queries (setting the metadata). Once run, you can check it has worked by launching the File Catalog Client and retrieving the metadata indices for each file:
