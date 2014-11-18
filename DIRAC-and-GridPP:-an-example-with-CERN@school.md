@@ -24,6 +24,7 @@ $ python upload_frames testdata/ASCIIxyC/ $MYLOCALOUTPUTDIR 001 $SITE $SE $DFCOU
 
 ##Adding the metadata - frames
 
-##Processing the test dataset
+##Processing on the grid - clusters from frames
+_Clusters_ are groups of adjacent pixels found in a given frame that (generally) correspond to ionising radiation measured by the detector. As such it is useful to extract the clusters found in the frames, calculate their properties (e.g. size, linearity, etc.) and store them separately.
 
 ##A simple analysis
