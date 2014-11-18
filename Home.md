@@ -19,7 +19,8 @@ Perhaps the most useful thing about the DIRAC system is monitoring your jobs via
 ##Metadata
 Another exciting feature set of the DIRAC system is the built-in **user metadata** system. This can be used to index data uploaded to the grid, and then find it again based on metadata queries. The user metadata may also be accessed via the [DIRAC Python API](http://diracgrid.org/files/docs/UserGuide/GettingStarted/UserJobs/DiracAPI/index.html). You can find out more about using user metadata here:
 
-* [[DIRAC and GridPP: user metadata]].
+* [[DIRAC and GridPP: user metadata]];
+* [[DIRAC and GridPP: an example with CERN@school]].
 
 ##Useful links
 * [The DIRAC homepage](http://diracgrid.org/);
