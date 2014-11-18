@@ -10,21 +10,47 @@ Firstly we will need to upload some data. We have provided a test dataset in [te
 Once you have initialised your grid proxy with `dirac-proxy-init`, you can run the upload script. We will setup a few environment variables for convenience:
 
 ```bash
-$ export MYLOCALOUTPUTDIR=tmp       # A directory for local output.
-$ mkdir $MYLOCALOUTPUTDIR           # <- Create it.
-$ export SITE=LCG.Glasgow.uk        # Your favourite grid site.
-$ export SE=GLASGOW-disk            # Your favourite Storage Element.
-$ export DFCOUTPUTDIR=diractesting  # The DFC path for the uploaded data.
+$ export MY_LOCAL_OUTPUT_DIR=tmp/              # A directory for local output.
+$ mkdir $MY_LOCAL_OUTPUT_DIR                   # <- Create it.
+$ export SITE=LCG.Glasgow.uk                   # Your favourite grid site.
+$ export SE=GLASGOW-disk                       # Your favourite Storage Element.
+$ export DFC_OUTPUT_DIR=dirac-tutorial/frames  # The DFC path for the uploaded data.
 ```
 
 ```bash
-$ python upload_frames testdata/ASCIIxyC/ $MYLOCALOUTPUTDIR 001 $SITE $SE $DFCOUTDIR
+$ python upload_frames testdata/ASCIIxyC/ $MY_LOCAL_OUTPUT_DIR 001 $SITE $SE $DFC_OUTPUT_DIR
 ```
 (**Note**: you may need to uncomment the `dirac.submit(j)` line in `upload_frames.py` - though it doesn't hurt to practise running the script without actually submitting the job first.)
+
+You should see some information about what the script did and the result of the job submission via DIRAC. If all went well, you should also be able to monitor the job's process on the [DIRAC web portal](https://dirac.grid.hep.ph.ic.ac.uk:8443). Once the job has finished running, you can check that the data has uploaded and registered in the DFC using the File Catalog Client:
+
+```bash
+$ dirac-dms-filecatalog-cli
+Starting FileCatalog client
+
+File Catalog Client $Revision 1.17 $Date:
+
+FC:/>cd /cernatschool/user/t/t.whyntie/dirac-tutorial/frames
+FC:/cernatschool.org/user/t.whyntie/dirac-tutorial/frames>ls
+B06-W0212_1371575424-293207.txt
+B06-W0212_1371575425-337648.txt
+B06-W0212_1371575426-414549.txt
+B06-W0212_1371575427-489662.txt
+B06-W0212_1371575428-551945.txt
+```
+If you can see the five frames, congratulations! You've uploaded data to the grid using the DIRAC Python API. Now let's add some metadata to them.
 
 ##Adding the metadata - frames
 
 ##Processing on the grid - clusters from frames
 _Clusters_ are groups of adjacent pixels found in a given frame that (generally) correspond to ionising radiation measured by the detector. As such it is useful to extract the clusters found in the frames, calculate their properties (e.g. size, linearity, etc.) and store them separately.
 
+##Adding the metadata - clusters
+
+* Retrieve the job output
+** Get the klusters.json
+* Run the metadata script
+
 ##A simple analysis
+
+* Get the clusters of interest.
